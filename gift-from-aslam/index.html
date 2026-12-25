@@ -201,6 +201,12 @@ body.locked .sig.fixed{display:block}
 .hero .eyebrow,.hero h1,.hero .lede,#cue,#thoughts,#number,.rule,.gate h2,#hint,#sign,#veil p,#note{display:none!important}
 </style>
 
+<style>
+#lyrics{position:fixed;left:0;right:0;bottom:11%;z-index:62;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s ease;padding:0 1.2rem}
+#lyrics.on{opacity:1}
+#lyrics .lp,#lyrics .ln{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--ink-dim);opacity:.55;min-height:1.3em}
+#lyrics .lc{font-family:var(--display);font-style:italic;font-size:1.55rem;line-height:1.35;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.85);margin:.25rem 0}
+</style>
 <!-- reveal layers -->
 <div class="prog" id="prog"></div>
 <button class="chip sfx" id="sfx" type="button">♪ Tap for music</button>
@@ -212,6 +218,7 @@ body.locked .sig.fixed{display:block}
   <button class="chip" id="back" type="button">← Back</button>
   <button class="chip" id="mute" type="button" aria-pressed="false">Sound off</button>
 </div>
+<div id="lyrics" aria-hidden="true"><div class="lp"></div><div class="lc"></div><div class="ln"></div></div>
 <div class="note" id="note">
   <div class="in">
     <p class="small">There are 117 languages in this flower. But the one I mean most is this.</p>
@@ -391,6 +398,7 @@ body.locked .sig.fixed{display:block}
       if(k<1) bgmFade = requestAnimationFrame(st); else if(target===0){ try{ a.pause(); }catch(e){} }
     })(t0);
   }
+  var bgmStartedAt = 0;
   function bgmPlay(){
     if(!bgmOk) return false;
     if(bgmMode === 'web'){
@@ -402,6 +410,7 @@ body.locked .sig.fixed{display:block}
         bgmGain = pAc.createGain(); bgmGain.gain.value = 0;
         bgmSrc.connect(bgmGain); bgmGain.connect(pAc.destination);
         bgmSrc.start(0, Math.max(0, Math.min(CONFIG.bgmStart || 0, bgmBuf.duration - 1)));
+        bgmStartedAt = pAc.currentTime;
         bgmFadeTo(muted ? 0.0001 : CONFIG.bgmVolume, 4000);
         return true;
       } catch(e){ bgmWarn('web play failed', e); return false; }
@@ -717,6 +726,34 @@ body.locked .sig.fixed{display:block}
       });
     }, 1300);
   }
+
+
+  /* ---- synced lyrics under the rose (fill LYRICS: [seconds, "line"], ...) ---- */
+  var LYRICS = [
+  ];
+  var lyrEl = $('lyrics'), lyrCur = -1;
+  function lyrPos(){
+    if(!bgmOk) return -1;
+    if(bgmMode === 'web'){
+      if(!bgmSrc || !pAc || !bgmStartedAt || !bgmBuf) return -1;
+      var p = (CONFIG.bgmStart || 0) + (pAc.currentTime - bgmStartedAt);
+      return bgmBuf.duration ? (p % bgmBuf.duration) : p;
+    }
+    if(bgm && !bgm.paused) return bgm.currentTime;
+    return -1;
+  }
+  setInterval(function(){
+    if(!LYRICS.length || !document.body.classList.contains('locked')){ lyrEl.classList.remove('on'); lyrCur = -1; return; }
+    var pos = lyrPos(); if(pos < 0){ lyrEl.classList.remove('on'); return; }
+    var idx = -1;
+    for(var i = 0; i < LYRICS.length; i++){ if(LYRICS[i][0] <= pos) idx = i; else break; }
+    if(idx === lyrCur) { lyrEl.classList.add('on'); return; }
+    lyrCur = idx;
+    lyrEl.children[0].textContent = idx > 0 ? LYRICS[idx-1][1] : '';
+    lyrEl.children[1].textContent = idx >= 0 ? LYRICS[idx][1] : '';
+    lyrEl.children[2].textContent = idx + 1 < LYRICS.length ? LYRICS[idx+1][1] : '';
+    lyrEl.classList.add('on');
+  }, 250);
 
   $('back').addEventListener('click', leave);
   $('again').addEventListener('click', replay);
