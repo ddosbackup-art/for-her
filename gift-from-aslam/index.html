@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A dark, quiet English apology page. You scroll through a few short thoughts, then press and hold a glowing seed until it opens into a full-screen 3D red rose made of 'I'm sorry' in 117 languages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
 <style>
 /* Layout: one slow vertical letter. Text sits left on a narrow column, the seed is the only centred thing. */
 :root{
@@ -197,10 +197,14 @@ body.locked .sig.fixed{display:block}
 </main>
 
 <style>
-#lyrics{position:fixed;left:0;right:0;bottom:11%;z-index:62;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s ease;padding:0 1.2rem}
+#lyrics{position:fixed;left:0;right:0;bottom:10%;z-index:62;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s ease;padding:0 1.4rem}
 #lyrics.on{opacity:1}
-#lyrics .lp,#lyrics .ln{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--ink-dim);opacity:.55;min-height:1.3em}
-#lyrics .lc{font-family:var(--display);font-style:italic;font-size:1.55rem;line-height:1.35;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.85);margin:.25rem 0}
+#lyrics .lp,#lyrics .ln{font-family:'Tiro Devanagari Hindi',serif;font-size:1.02rem;line-height:1.5;color:#f3d9d7;opacity:.38;min-height:1.4em;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+#lyrics .lc{font-family:'Tiro Devanagari Hindi',serif;font-size:1.65rem;line-height:1.45;color:#fff;margin:.3rem 0;text-shadow:0 0 22px rgba(229,56,59,.45),0 2px 16px rgba(0,0,0,.9)}
+#lyrics.tick .lc{animation:lyrIn 1s cubic-bezier(.22,.8,.3,1) both}
+#lyrics.tick .lp,#lyrics.tick .ln{animation:lyrFade 1s ease both}
+@keyframes lyrIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lyrFade{from{opacity:0}to{opacity:.38}}
 </style>
 <!-- reveal layers -->
 <div class="prog" id="prog"></div>
@@ -725,6 +729,35 @@ body.locked .sig.fixed{display:block}
 
   /* ---- synced lyrics under the rose (fill LYRICS: [seconds, "line"], ...) ---- */
   var LYRICS = [
+    [26.0, "ज़िंदगी ने की है कैसी साज़िशें"],
+    [31.0, "पूरी हुई दिल की वो फ़रमाइशें"],
+    [36.0, "माँगी दुआ इक तुझ तक जा पहुँची"],
+    [41.0, "परवरदिगारा, परवरदिगारा"],
+    [46.0, "कैसी सुनी तूने मेरी ख़ामोशी"],
+    [51.0, "ओ परवरदिगारा"],
+    [56.0, "ये फ़ितूर मेरा लाया मुझको है तेरे करीब"],
+    [61.5, "ये फ़ितूर मेरा रहमत तेरी"],
+    [67.0, "ये फ़ितूर मेरा मैंने बदला रे मेरा नसीब"],
+    [72.5, "ये फ़ितूर मेरा चाहत तेरी"],
+    [78.0, "ओ परवरदिगारा, परवरदिगारा"],
+    [84.0, "धीमे धीमे जल रही थी ख़्वाहिशें"],
+    [90.0, "दिल में दबी, घुट रही फ़रमाइशें"],
+    [96.0, "बनके धुआँ वो"],
+    [102.0, "तुझ तक जा पहुँची, परवरदिगारा"],
+    [108.0, "दीवानगी की हद मैंने नोची, ओ परवरदिगारा"],
+    [116.0, "ये फ़ितूर मेरा लाया मुझको है तेरे करीब"],
+    [122.0, "ये फ़ितूर मेरा रहमत तेरी"],
+    [128.0, "ये फ़ितूर मेरा मैंने बदला रे मेरा नसीब"],
+    [134.0, "ये फ़ितूर मेरा चाहत तेरी"],
+    [140.0, "ओ परवरदिगारा, परवरदिगारा"],
+    [146.0, "(परवरदिगारा, परवरदिगारा)"],
+    [152.0, "(परवरदिगारा, परवरदिगारा)"],
+    [200.0, "ओह-ओह, ये फ़ितूर मेरा लाया मुझको है तेरे करीब"],
+    [212.0, "ये फ़ितूर मेरा रहमत तेरी"],
+    [224.0, "ये फ़ितूर मेरा मैंने बदला रे मेरा नसीब"],
+    [236.0, "ये फ़ितूर मेरा चाहत तेरी"],
+    [248.0, "परवरदिगारा, परवरदिगारा"],
+    [261.0, "(परवरदिगारा, परवरदिगारा)"]
   ];
   var lyrEl = $('lyrics'), lyrCur = -1;
   function lyrPos(){
@@ -744,6 +777,7 @@ body.locked .sig.fixed{display:block}
     for(var i = 0; i < LYRICS.length; i++){ if(LYRICS[i][0] <= pos) idx = i; else break; }
     if(idx === lyrCur) { lyrEl.classList.add('on'); return; }
     lyrCur = idx;
+    lyrEl.classList.remove('tick'); void lyrEl.offsetWidth; lyrEl.classList.add('tick');
     lyrEl.children[0].textContent = idx > 0 ? LYRICS[idx-1][1] : '';
     lyrEl.children[1].textContent = idx >= 0 ? LYRICS[idx][1] : '';
     lyrEl.children[2].textContent = idx + 1 < LYRICS.length ? LYRICS[idx+1][1] : '';
