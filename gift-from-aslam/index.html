@@ -419,7 +419,7 @@ body.locked .sig.fixed{display:block}
     try {
       bgm.currentTime = CONFIG.bgmStart || 0; bgm.muted = false; bgm.volume = 0;
       var pr = bgm.play();
-      if(pr && pr.catch) pr.catch(function(err){ bgmWarn('play blocked', err); if(!muted && !pOn) pianoStart(false); });
+      if(pr && pr.catch) pr.catch(function(err){ bgmWarn('play blocked', err); });
       bgmFadeTo(muted ? 0.0001 : CONFIG.bgmVolume, 4000);
       return true;
     } catch(e){ bgmWarn('element play failed', e); return false; }
@@ -678,7 +678,7 @@ body.locked .sig.fixed{display:block}
 
   function reveal(){
     done = true; vib([40,60,90]);
-    if(bgmOk) pianoStop(1500);
+    pianoStop(1500);
     veil.classList.add('on');
     later(function(){ veil.classList.add('say'); }, 150);
     later(function(){
@@ -688,7 +688,7 @@ body.locked .sig.fixed{display:block}
           veil.classList.remove('on','say');
           top.classList.add('on');
           petalsStart();
-          if(!bgmPlay() && !muted && !pOn) pianoStart(false);
+          bgmPlay();
           later(function(){ note.classList.add('on'); }, CONFIG.noteAfterMs);
         })();
       });
